@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>European Dating Invitation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #e0f7ff, #f7faff);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .card h1 {
+      color: #d6006d;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    .status {
+      margin: 20px 0;
+      font-size: 1.2em;
+    }
+
+    .icon {
+      font-size: 2.2em;
+      vertical-align: middle;
+      margin-right: 0.5em;
+    }
+
+    .join-btn {
+      background-color: #0088cc;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>❤️ Welcome to European Dating</h1>
+    <p>🌍 Verifying your location...</p>
+    <div class="status" id="status">
+      <span class="icon">⏳</span> Checking your IP...
+    </div>
+    <a id="joinBtn" class="join-btn hidden" href="https://t.me/+Bt1W2eFaXghhOWI1" target="_blank">
+      💬 Join Telegram Group
+    </a>
+  </div>
+
+  <script>
+    const allowedCountries = [
+      "AL","AD","AT","BY","BE","BA","BG","HR","CY","CZ","DK","EE","FI","FR","DE",
+      "GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","MD","MC","ME","NL","MK",
+      "NO","PL","PT","RO","SM","RS","SK","SI","ES","SE","CH","UA","GB","VA"
+    ];
+
+    const status = document.getElementById('status');
+    const joinBtn = document.getElementById('joinBtn');
+
+    fetch('https://vpnapi.io/api/?key=acaed430f7624470b7ffa37800e6002c')
+      .then(res => res.json())
+      .then(data => {
+        const countryCode = data.location.country_code;
+        const countryName = data.location.country_name || countryCode;
+        const isVPN = data.security.vpn;
+
+        const flagEmoji = countryCode ? 
+          String.fromCodePoint(...[...countryCode.toUpperCase()].map(c => 127397 + c.charCodeAt())) : "🌍";
+
+        if (isVPN) {
+          status.innerHTML = `<span class="icon">❌</span> VPN detected. Access denied.`;
+        } else if (allowedCountries.includes(countryCode)) {
+          status.innerHTML = `<span class="icon">✅</span> Access granted. You are from ${flagEmoji} <strong>${countryName}</strong>.`;
+          joinBtn.classList.remove('hidden');
+        } else {
+          status.innerHTML = `<span class="icon">❌</span> Access denied. You are from ${flagEmoji} <strong>${countryName}</strong>. Only European countries are allowed.`;
+        }
+      })
+      .catch(err => {
+        console.error('Error verifying IP:', err);
+        status.innerHTML = `<span class="icon">❌</span> Failed to verify your location. Try again later.`;
+      });
+  </script>
+
+</body>
+</html>
